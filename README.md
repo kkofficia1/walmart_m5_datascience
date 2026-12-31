@@ -14,22 +14,32 @@ Die Daten liegen nicht im Repository. Zum Nachvollziehen die CSV-Dateien bei Kag
 
 ## Stand
 
-- Start mit der Filiale `CA_1`
-- Erster Plot für den Artikel `HOBBIES_1_001`
+- Filiale `CA_1`, Warengruppe Hobby
+- Explorative Analyse auf Artikel-, Wochentags- und Wochenebene
+- Nächster Schritt: Baseline
 
-### Erste Beobachtungen
+## Beobachtungen
 
-- Der Verkauf ist sehr unregelmäßig, mit einzelnen Spitzen und höchstens 5 Stück pro Tag.
-- In der ersten Hälfte des Zeitraums wurde der Artikel nicht verkauft.
-- Vermutung (noch zu prüfen): Er kam erst später ins Sortiment. Prüfung über `sell_prices.csv`.
+### Einzelartikel (HOBBIES_1_001)
 
-## Geplantes Vorgehen
+- Sehr unregelmäßiger Verkauf mit einzelnen Spitzen, maximal 5 Stück pro Tag.
+- In der ersten Hälfte des Zeitraums keine Verkäufe. Vermutlich wurde der Artikel erst später ins Sortiment aufgenommen (noch nicht geprüft).
 
-1. Zeit vor der Einführung eines Artikels entfernen
-2. Wochentagsmuster auf Artikel- und Warengruppenebene untersuchen
-3. Baseline: Mittelwert der letzten n gleichen Wochentage (Vergleich z. B. n = 4, 8, 12)
-4. Bewertung auf zurückgehaltenen 28 Tagen mit MAE oder RMSE
-5. Danach ein Machine-Learning-Modell, das die Baseline schlagen muss
+### Wochentagsmuster (Warengruppe)
+
+- Der Samstag ist im Durchschnitt der stärkste Verkaufstag.
+- Bis Montag fallen die Verkäufe stark, danach schwächer bis zum Tiefpunkt am Mittwoch.
+- Donnerstag liegt nur minimal höher, zum Wochenende steigen die Verkäufe deutlich.
+
+### Verlauf über die Wochen (Warengruppe)
+
+- Die Wochenwerte schwanken stark.
+- Rund um den Jahreswechsel 2011/12 gibt es einen Einbruch, ab etwa Anfang 2013 erholt und stabilisiert sich das Niveau mit leichten Steigerungen.
+- Die Ursache des Einbruchs ist offen.
+
+### Folgerung für die Baseline
+
+Da sich das Absatzniveau über die Jahre verschiebt, mittle ich nur die jüngsten Wochen und vergleiche n = 4, 8 und 12.
 
 ## Installation (Windows)
 
